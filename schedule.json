@@ -1,0 +1,142 @@
+{
+  "groupName": "МЕНМ-12",
+  "days": [
+    {
+      "dayName": "Понеділок",
+      "lessons": [
+        {
+          "time": "9:35 - 10:55",
+          "subject": "Міжнародні відносини та світова політика",
+          "teacher": "Дацків І. Б.",
+          "location": "1420",
+          "type": "Лекція",
+          "weekType": "always"
+        },
+        {
+          "time": "11:10 - 12:30",
+          "subject": "Філософія",
+          "teacher": "Гурик М. І.",
+          "location": "1420",
+          "type": "Лекція",
+          "weekType": "always"
+        },
+        {
+          "time": "12:50 - 14:10",
+          "subject": "Мікроекономіка",
+          "teacher": "Чирак І. М.",
+          "location": "1420",
+          "type": "Лекція",
+          "weekType": "always"
+        }
+      ]
+    },
+    {
+      "dayName": "Вівторок",
+      "lessons": [
+        {
+          "time": "12:50 - 14:10",
+          "subject": "Історія державності та культури України",
+          "teacher": "Лазарович М. В.",
+          "location": "1215",
+          "type": "Лекція",
+          "weekType": "always"
+        },
+        {
+          "time": "14:25 - 15:45",
+          "subject": "Вища математика",
+          "teacher": "Лесик О. Ф.",
+          "location": "1420",
+          "type": "Лекція",
+          "weekType": "always"
+        },
+        {
+          "time": "16:00 - 17:20",
+          "subject": "Психологія професійної діяльності",
+          "teacher": "Шандрук С. К.",
+          "location": "1215",
+          "type": "Лекція",
+          "weekType": "always"
+        }
+      ]
+    },
+    {
+      "dayName": "Середа",
+      "lessons": [
+        {
+          "time": "8:00 - 9:20",
+          "subject": "Психологія професійної діяльності",
+          "teacher": "Парфанович А.",
+          "location": "1405",
+          "type": "Практична",
+          "weekType": "denumerator"
+        },
+        {
+          "time": "9:35 - 10:55",
+          "subject": "Міжнародні відносини та світова політика",
+          "teacher": "Дацків І. Б.",
+          "location": "1405",
+          "type": "Практична",
+          "weekType": "always"
+        },
+        {
+          "time": "11:10 - 12:30",
+          "subject": "Англійська мова",
+          "teacher": "Вергун Л. І.",
+          "location": "1405",
+          "type": "Практична",
+          "weekType": "always"
+        }
+      ]
+    },
+    {
+      "dayName": "Четвер",
+      "lessons": [
+        {
+          "time": "8:00 - 9:20",
+          "subject": "Фізичне виховання",
+          "teacher": "Верцімага А. В.",
+          "location": "ФОК",
+          "type": "Практична",
+          "weekType": "always"
+        },
+        {
+          "time": "9:35 - 10:55",
+          "subject": "Історія державності та культури України",
+          "teacher": "Лазарович М. В.",
+          "location": "1405",
+          "type": "Практична",
+          "weekType": "denumerator"
+        },
+        {
+          "time": "9:35 - 10:55",
+          "subject": "Філософія",
+          "teacher": "Гурик М. І.",
+          "location": "1405",
+          "type": "Практична",
+          "weekType": "numerator"
+        }
+      ]
+    },
+    {
+      "dayName": "П'ятниця",
+      "lessons": [
+        {
+          "time": "11:10 - 12:30",
+          "subject": "Мікроекономіка",
+          "teacher": "Чирак І. М.",
+          "location": "11309",
+          "type": "Практична",
+          "weekType": "always"
+        },
+        {
+          "time": "12:50 - 14:10",
+          "subject": "Вища математика",
+          "teacher": "Домбровський І. В.",
+          "location": "11309",
+          "type": "Практична",
+          "weekType": "always"
+        }
+      ]
+    }
+  ]  
+}

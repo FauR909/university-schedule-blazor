@@ -1,0 +1,114 @@
+﻿@page "/"
+@using MENM_12_SCHEDULE.Models
+@using MENM_12_SCHEDULE.Services
+@inject ScheduleService MyScheduleService
+@rendermode InteractiveServer
+
+<PageTitle>Розклад</PageTitle>
+
+@if (schedule == null)
+{
+    <p><em>Завантаження розкладу...</em></p>
+}
+else
+{
+    <div class="schedule-page-container">
+
+        <header class="page-header">
+            <h1>Група @schedule?.groupName</h1>
+            <div class="current-saturday">
+                <h2>Ця субота за @currentSaturday</h2>
+            </div>
+        </header>
+
+        <aside class="controls-container">
+            <div class="day-selector">
+                @foreach (var day in schedule!.days!)
+                {
+                    <button class="day-button @GetButtonClass(day)" @onclick="() => selectDay(day)">
+                        @day.dayName
+                    </button>
+                }
+            </div>
+            <div class="week-selector">
+                <button class="week-button @GetWeekButtonClass("numerator")" @onclick='() => selectedWeekType = "numerator"'>Парний</button>
+                <button class="week-button @GetWeekButtonClass("denumerator")" @onclick='() => selectedWeekType = "denumerator"'>Непарний</button>
+            </div>
+        </aside>
+
+        <main class="schedule-display-area">
+            @foreach (var day in schedule.days)
+            {
+                <div class="@GetDayVisibilityClass(day)">
+                    <h2 class="day-name">@day.dayName</h2>
+
+                    @foreach (var lesson in (day.lessons ?? new List<Lesson>()).Where(l => selectedWeekType == "all" || l.weekType == selectedWeekType || l.weekType == "always"))
+                    {
+                        <div class="lesson-card">
+                            <h3>@lesson.subject (@lesson.type)</h3>
+                            <h4>Час: @lesson.time</h4>
+                            <h4>Викладач: @lesson.teacher</h4>
+                            <h4>Аудиторія: @lesson.location</h4>
+                        </div>
+                    }
+                </div>
+            }
+        </main>
+    </div>
+}
+
+@code {
+    private RootSchedule? schedule;
+
+    private DaySchedule? selectedDay;
+
+    private string selectedWeekType = "numerator";
+
+    private string currentSaturday = "Вівторок";
+
+    protected override async Task OnInitializedAsync()
+    {
+        await MyScheduleService.LoadScheduleAsync();
+        schedule = MyScheduleService.Schedule;
+        CalculateCurrentSaturday();
+    }
+
+    private void selectDay(DaySchedule day)
+    {
+        selectedDay = day;
+        StateHasChanged();
+    }
+
+    private string GetWeekButtonClass(string weekType)
+    {
+        return weekType == selectedWeekType ? "active-button" : "";
+    }
+
+    private string GetButtonClass(DaySchedule day)
+    {
+        return day == selectedDay ? "active-button" : "";
+    }
+
+    private string GetDayVisibilityClass(DaySchedule day)
+    {
+        return day == selectedDay ? "visible-day" : "hidden-day";
+    }
+
+    private void CalculateCurrentSaturday()
+    {
+        DateTime today = DateTime.Today;
+
+        int daysUntilSaturday = 6 - (int)today.DayOfWeek;
+        DateTime relevantSaturday = today.AddDays(daysUntilSaturday);
+
+        DateTime referenceSaturday = new DateTime(2025, 9, 13);
+        int referenceDayIndex = 1;
+
+        int weeksPassed = (int)((relevantSaturday - referenceSaturday).TotalDays / 7);
+
+        var weekdays = new[] { "Понеділок", "Вівторок", "Середу", "Четвер", "П'ятницю" };
+
+        int currentDayIndex = (referenceDayIndex + weeksPassed) % 5;
+        currentSaturday = weekdays[currentDayIndex];
+    }
+}

@@ -1,0 +1,41 @@
+## .NET / Visual Studio .gitignore
+
+# Build results
+bin/
+obj/
+[Dd]ebug/
+[Rr]elease/
+x64/
+x86/
+[Ll]og/
+
+# Visual Studio user-specific files
+*.user
+*.suo
+*.userosscache
+*.sln.docstates
+.vs/
+
+# Publish profiles (may contain server/user info)
+**/Properties/PublishProfiles/*.pubxml
+**/Properties/PublishProfiles/*.pubxml.user
+**/Properties/ServiceDependencies/**/profile.arm.json
+
+# Rider / VS Code
+.idea/
+.vscode/
+
+# NuGet
+*.nupkg
+**/packages/*
+!**/packages/build/
+
+# Others
+*.dll
+*.pdb
+*.cache
+*.log
+
+# OS files
+.DS_Store
+Thumbs.db

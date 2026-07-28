@@ -1,0 +1,102 @@
+﻿@keyframes fadeInUp {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.schedule-page-container {
+    padding: 10px;
+}
+
+.page-header {
+    border-radius: 12px;
+    padding: 10px;
+    text-align: center;
+    color: white;
+    margin-bottom: 20px;
+}
+
+.day-name {
+    color: white;
+}
+
+.day-selector {
+    display: flex;
+    flex-direction: column;
+}
+
+    .day-selector button {
+        background-color: #ffffcc;
+        border-color: yellow;
+    }
+
+.week-selector {
+    display: flex;
+    flex-direction: column;
+    margin-top: 20px;
+}
+
+    .week-selector button {
+        background-color: #ffcccc;
+        border-color: red;
+    }
+
+.active-button {
+    background-color: #007bff;
+    font-weight: bold;
+    border-color: #0056b3;
+    transform: scale(1.05);
+}
+
+.lesson-card {
+    border: 3px solid green;
+    border-radius: 12px;
+    padding: 15px;
+    margin-bottom: 15px;
+    background-color: #f0fff0;
+}
+
+.visible-day .lesson-card {
+    animation: fadeInUp 0.5s ease-out forwards;
+}
+
+.hidden-day {
+    display: none;
+}
+
+.visible-day {
+    display: block;
+}
+
+button {
+    cursor: pointer;
+    padding: 10px;
+    margin: 5px;
+    border-radius: 8px;
+    border: 1px solid #ccc;
+    font-size: 1em;
+    transition: background-color 0.3s ease, color 0.3s ease, transform 0.2s ease, border-color 0.3s ease;
+}
+
+@media (min-width: 768px) {
+    .schedule-page-container {
+        display: flex;
+        gap: 20px;
+    }
+
+    .schedule-display-area {
+        flex: 3;
+        order: 1;
+    }
+
+    .controls-container {
+        flex: 1;
+        order: 2;
+    }
+}
